@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Стройка под ключ — дома, бани, гаражи, металлоконструкции</title>
+  <meta name="description" content="Строительство домов, бань, гаражей и металлоконструкций под ключ. Сварочные работы, фундаменты, кровля. Гарантия по договору до 5 лет. Бесплатный выезд на участок.">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: #1a1a1a; line-height: 1.6; }
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+
+    /* Шапка */
+    .topbar {
+      background: #1a202c; color: #fff; padding: 12px 0; font-size: .95rem;
+      position: sticky; top: 0; z-index: 100;
+    }
+    .topbar .container { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    .topbar a { color: #fff; text-decoration: none; }
+    .contact-main { display: flex; flex-direction: column; gap: 4px; }
+    .contact-main .phone-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .contact-main .phone { font-weight: 700; font-size: 1.15rem; line-height: 1.2; white-space: nowrap; }
+    .contact-main .messengers { display: flex; gap: 10px; }
+    .contact-main .messengers a { display: inline-flex; align-items: center; gap: 6px; font-size: .85rem; opacity: .95; transition: opacity .2s; }
+    .contact-main .messengers a:hover { opacity: 1; }
+    .contact-main .messengers svg { width: 16px; height: 16px; fill: currentColor; }
+    .contact-main .note { font-size: .8rem; opacity: .7; }
+    .contact-second { display: flex; flex-direction: column; gap: 2px; text-align: right; }
+    .contact-second .phone-sub { font-size: 1rem; font-weight: 600; white-space: nowrap; }
+    .contact-second .note { font-size: .8rem; opacity: .7; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #1e3a5f 0%, #2c5282 100%);
+      color: #fff; padding: 120px 0; text-align: center;
+    }
+    .hero h1 { font-size: 2.6rem; margin-bottom: 20px; max-width: 900px; margin-left: auto; margin-right: auto; }
+    .hero p { font-size: 1.2rem; opacity: .9; max-width: 760px; margin: 0 auto 30px; }
+    .btn {
+      display: inline-block; background: #f6ad55; color: #1a202c;
+      padding: 16px 36px; border-radius: 8px; font-weight: 700;
+      text-decoration: none; font-size: 1.1rem; transition: transform .2s, background .2s;
+    }
+    .btn:hover { transform: translateY(-2px); background: #fbd38d; }
+
+    section { padding: 70px 0; }
+    section h2 { font-size: 2rem; text-align: center; margin-bottom: 40px; }
+    .alt { background: #f7fafc; }
+
+    .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+    .feature { background: #fff; padding: 28px; border-radius: 12px; border-left: 4px solid #2c5282; box-shadow: 0 2px 12px rgba(0,0,0,.06); }
+    .feature h3 { margin-bottom: 10px; color: #1e3a5f; }
+
+    .services { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+    .service { background: #fff; padding: 28px; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,.06); border-top: 4px solid #f6ad55; }
+    .service h3 { margin-bottom: 10px; color: #1e3a5f; font-size: 1.15rem; }
+
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; }
+    .step { text-align: center; }
+    .step-num {
+      width: 56px; height: 56px; border-radius: 50%; background: #2c5282; color: #fff;
+      display: flex; align-items: center; justify-content: center; font-size: 1.5rem;
+      font-weight: 700; margin: 0 auto 14px;
+    }
+
+    .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .gallery-item { position: relative; border-radius: 12px; overflow: hidden; aspect-ratio: 4 / 3; background: #e2e8f0; cursor: pointer; }
+    .gallery-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .35s ease; }
+    .gallery-item:hover img { transform: scale(1.06); }
+    .gallery-item .caption {
+      position: absolute; left: 0; right: 0; bottom: 0;
+      background: linear-gradient(transparent, rgba(0,0,0,.75));
+      color: #fff; padding: 28px 16px 14px; font-size: .95rem; font-weight: 600;
+    }
+
+    .cta { background: #1e3a5f; color: #fff; text-align: center; }
+    .cta h2 { color: #fff; }
+    .cta p { margin-bottom: 26px; opacity: .9; font-size: 1.1rem; }
+
+    /* Форма */
+    .form { max-width: 520px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+    .form input[type="text"],
+    .form input[type="tel"] {
+      padding: 14px 18px; border: none; border-radius: 8px; font-size: 1rem;
+    }
+    .form button {
+      padding: 16px; border: none; border-radius: 8px; background: #f6ad55;
+      color: #1a202c; font-weight: 700; font-size: 1.1rem; cursor: pointer;
+    }
+    .form button:hover { background: #fbd38d; }
+    .form button:disabled { opacity: .6; cursor: not-allowed; }
+
+    /* Согласие */
+    .consent {
+      display: flex; align-items: flex-start; gap: 10px;
+      text-align: left; font-size: .85rem; opacity: .85; line-height: 1.4;
+    }
+    .consent input { margin-top: 3px; width: 16px; height: 16px; flex-shrink: 0; }
+    .consent a { color: #fbd38d; text-decoration: underline; }
+
+    /* Скрытая ловушка для спама */
+    .hp-field { position: absolute; left: -9999px; opacity: 0; height: 0; width: 0; }
+
+    /* Сообщения */
+    .form-message { margin-top: 10px; font-size: .95rem; min-height: 1.2em; }
+    .form-message.success { color: #9ae6b4; }
+    .form-message.error { color: #feb2b2; }
+
+    .cta-contacts { margin-top: 28px; display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+    .cta-contacts a {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 14px 24px; border-radius: 8px; text-decoration: none;
+      font-weight: 700; color: #fff; transition: transform .2s, opacity .2s;
+    }
+    .cta-contacts a:hover { transform: translateY(-2px); opacity: .9; }
+    .wa { background: #25D366; }
+    .tg { background: #0088cc; }
+    .cta-contacts svg { width: 22px; height: 22px; fill: #fff; }
+
+    footer { background: #1a202c; color: #a0aec0; text-align: center; padding: 40px 0; font-size: .95rem; }
+    footer strong { color: #fff; }
+    footer a { color: #fff; text-decoration: none; }
+    footer .footer-contacts { margin: 14px 0; display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; }
+    footer .footer-contacts a:hover { color: #f6ad55; }
+
+    @media (max-width: 640px) {
+      .hero { padding: 80px 0; }
+      .hero h1 { font-size: 1.8rem; }
+      section h2 { font-size: 1.5rem; }
+      .gallery { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+      .topbar .container { justify-content: center; }
+      .contact-main, .contact-second { align-items: center; text-align: center; }
+      .contact-second { text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ШАПКА С КОНТАКТАМИ -->
+  <div class="topbar">
+    <div class="container">
+      <div class="contact-main">
+        <div class="phone-row">
+          <a href="tel:+79831964479" class="phone">+7 983 196-44-79</a>
+          <div class="messengers">
+            <a href="https://wa.me/79831964479" target="_blank" rel="noopener" aria-label="WhatsApp на номер +7 983 196-44-79">
+              <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-1.6-.8-2.7-1.4-3.7-3.2-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1.1 2.8 1.2 3c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 4.9L2 22l5.3-1.4c1.4.8 3 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3.2.8.9-3.1-.2-.3c-.9-1.4-1.4-2.9-1.4-4.5 0-4.6 3.7-8.3 8.3-8.3s8.3 3.7 8.3 8.3-3.6 8.5-8.1 8.5z"/></svg>
+              WhatsApp
+            </a>
+            <a href="https://t.me/+79831964479" target="_blank" rel="noopener" aria-label="Telegram на номер +7 983 196-44-79">
+              <svg viewBox="0 0 24 24"><path d="M9.8 15.4l-.4 3.1c.5 0 .7-.2 1-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.2-.4-1.7-1.2-1.4L1.5 9.4c-1.2.5-1.2 1.2-.2 1.5l5.4 1.7L19.3 5.3c.6-.4 1.1-.2.7.2L9.8 15.4z"/></svg>
+              Telegram
+            </a>
+          </div>
+        </div>
+        <div class="note">Звонки · WhatsApp · Telegram</div>
+      </div>
+      <div class="contact-second">
+        <a href="tel:+79836152641" class="phone-sub">+7 983 615-26-41</a>
+        <span class="note">доп. номер для звонков</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="container">
+      <h1>Строительство домов, бань, гаражей и металлоконструкций под ключ</h1>
+      <p>Полный цикл строительных и сварочных работ по СНиП и ГОСТ. Без посредников и скрытых доплат. Гарантия по договору до 5 лет.</p>
+      <a href="#contact" class="btn">Бесплатный выезд на участок</a>
+    </div>
+  </header>
+
+  <section>
+    <div class="container">
+      <h2>Почему выбирают нас</h2>
+      <div class="features">
+        <div class="feature"><h3>Фиксированная смета</h3><p>Стоимость работ и металла закрепляется в договоре и не растёт в процессе стройки.</p></div>
+        <div class="feature"><h3>Опыт более 10 лет</h3><p>Опытные строители и квалифицированные сварщики со своим профессиональным оборудованием.</p></div>
+        <div class="feature"><h3>Помощь с материалами</h3><p>Закупим и доставим материалы и металлопрокат со скидкой от проверенных поставщиков.</p></div>
+        <div class="feature"><h3>Фотоотчёты</h3><p>Ежедневно присылаем фото и видео со стройплощадки в мессенджеры.</p></div>
+        <div class="feature"><h3>Гарантия до 5 лет</h3><p>Официальная гарантия на все выполненные работы по договору.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="container">
+      <h2>Наши услуги</h2>
+      <div class="services">
+        <div class="service"><h3>Строительство домов</h3><p>Из бруса, газобетона, кирпича и по каркасной технологии.</p></div>
+        <div class="service"><h3>Бани, гаражи, хозпостройки</h3><p>Возведение бань, гаражей, хозпостроек и террас.</p></div>
+        <div class="service"><h3>Металлоконструкции</h3><p>Навесы для авто, козырьки, теплицы, каркасы зданий, ангары — любой сложности.</p></div>
+        <div class="service"><h3>Сварочные работы</h3><p>Ворота распашные и откатные, калитки, металлические лестницы, заборы.</p></div>
+        <div class="service"><h3>Фундаменты</h3><p>Заливка всех видов: ленточный, свайный, плитный.</p></div>
+        <div class="service"><h3>Кровля и отделка</h3><p>Кровельные, фасадные и отделочные работы.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2>Наши работы</h2>
+      <div class="gallery">
+        <div class="gallery-item">
+          <img src="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300'%3E%3Crect fill='%232c5282' width='400' height='300'/%3E%3Ctext x='50%25' y='45%25' fill='%23fff' font-size='20' font-family='sans-serif' text-anchor='middle'%3EДом из бруса%3C/text%3E%3Ctext x='50%25' y='60%25' fill='%23cbd5e0' font-size='14' font-family='sans-serif' text-anchor='middle'%3Eзамените на своё фото%3C/text%3E%3C/svg%3E" alt="Дом из бруса">
+          <div class="caption">Дом из бруса</div>
+        </div>
+        <div class="gallery-item">
+          <img src="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300'%3E%3Crect fill='%2338a169' width='400' height='300'/%3E%3Ctext x='50%25' y='45%25' fill='%23fff' font-size='20' font-family='sans-serif' text-anchor='middle'%3EДеревянный дом%3C/text%3E%3Ctext x='50%25' y='60%25' fill='%23c6f6d5' font-size='14' font-family='sans-serif' text-anchor='middle'%3Eзамените на своё фото%3C/text%3E%3C/svg%3E" alt="Деревянный дом">
+          <div class="caption">Деревянный дом под ключ</div>
+        </div>
+        <div class="gallery-item">
+          <img src="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300'%3E%3Crect fill='%23b7791f' width='400' height='300'/%3E%3Ctext x='50%25' y='45%25' fill='%23fff' font-size='20' font-family='sans-serif' text-anchor='middle'%3EБаня из бруса%3C/text%3E%3Ctext x='50%25' y='60%25' fill='%23fefcbf' font-size='14' font-family='sans-serif' text-anchor='middle'%3Eзамените на своё фото%3C/text%3E%3C/svg%3E" alt="Баня">
+          <div class="caption">Баня из бруса</div>
+        </div>
+        <div class="gallery-item">
+          <img src="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300'%3E%3Crect fill='%234a5568' width='400' height='300'/%3E%3Ctext x='50%25' y='45%25' fill='%23fff' font-size='20' font-family='sans-serif' text-anchor='middle'%3EКаркасный дом%3C/text%3E%3Ctext x='50%25' y='60%25' fill='%23cbd5e0' font-size='14' font-family='sans-serif' text-anchor='middle'%3Eзамените на своё фото%3C/text%3E%3C/svg%3E" alt="Строительство">
+          <div class="caption">Строительство каркасного дома</div>
+        </div>
+        <div class="gallery-item">
+          <img src="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300'%3E%3Crect fill='%23c53030' width='400' height='300'/%3E%3Ctext x='50%25' y='45%25' fill='%23fff' font-size='20' font-family='sans-serif' text-anchor='middle'%3EСварочные работы%3C/text%3E%3Ctext x='50%25' y='60%25' fill='%23fed7d7' font-size='14' font-family='sans-serif' text-anchor='middle'%3Eзамените на своё фото%3C/text%3E%3C/svg%3E" alt="Сварка">
+          <div class="caption">Сварочные работы</div>
+        </div>
+        <div class="gallery-item">
+          <img src="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300'%3E%3Crect fill='%232d3748' width='400' height='300'/%3E%3Ctext x='50%25' y='45%25' fill='%23fff' font-size='20' font-family='sans-serif' text-anchor='middle'%3EМеталлоконструкции%3C/text%3E%3Ctext x='50%25' y='60%25' fill='%23cbd5e0' font-size='14' font-family='sans-serif' text-anchor='middle'%3Eзамените на своё фото%3C/text%3E%3C/svg%3E" alt="Металлоконструкции">
+          <div class="caption">Металлоконструкции</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="container">
+      <h2>Как мы работаем</h2>
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><p>Бесплатный выезд на участок для замеров и консультации</p></div>
+        <div class="step"><div class="step-num">2</div><p>Составление подробной сметы в течение 24 часов</p></div>
+        <div class="step"><div class="step-num">3</div><p>Подписание договора и старт работ</p></div>
+        <div class="step"><div class="step-num">4</div><p>Поэтапная оплата по факту приёма каждого этапа</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA + ФОРМА (Formspree) -->
+  <section class="cta" id="contact">
+    <div class="container">
+      <h2>Бесплатный выезд на участок</h2>
+      <p>Замеры, консультация и смета в течение 24 часов. Оставьте заявку — перезвоним.</p>
+
+      <form class="form" id="lead-form" action="https://formspree.io/f/mrpkqyjj" method="POST">
+        <input type="text" name="name" placeholder="Ваше имя" required>
+        <input type="tel" name="phone" placeholder="Телефон" required>
+
+        <!-- Тема письма -->
+        <input type="hidden" name="_subject" value="Новая заявка с сайта — стройка под ключ">
+
+        <!-- Ловушка для спама (скрыта от людей) -->
+        <input type="text" name="_gotcha" class="hp-field" tabindex="-1" autocomplete="off">
+
+        <!-- Согласие на обработку ПД -->
+        <label class="consent">
+          <input type="checkbox" name="consent" required>
+          <span>Согласен на обработку персональных данных и принимаю <a href="#" target="_blank">политику конфиденциальности</a></span>
+        </label>
+
+        <button type="submit" id="submit-btn">Получить консультацию</button>
+        <div class="form-message" id="form-message" role="status" aria-live="polite"></div>
+      </form>
+
+      <div class="cta-contacts">
+        <a href="https://wa.me/79831964479" target="_blank" rel="noopener" class="wa">
+          <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-1.6-.8-2.7-1.4-3.7-3.2-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1.1 2.8 1.2 3c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 4.9L2 22l5.3-1.4c1.4.8 3 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3.2.8.9-3.1-.2-.3c-.9-1.4-1.4-2.9-1.4-4.5 0-4.6 3.7-8.3 8.3-8.3s8.3 3.7 8.3 8.3-3.6 8.5-8.1 8.5z"/></svg>
+          Написать в WhatsApp
+        </a>
+        <a href="https://t.me/+79831964479" target="_blank" rel="noopener" class="tg">
+          <svg viewBox="0 0 24 24"><path d="M9.8 15.4l-.4 3.1c.5 0 .7-.2 1-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.2-.4-1.7-1.2-1.4L1.5 9.4c-1.2.5-1.2 1.2-.2 1.5l5.4 1.7L19.3 5.3c.6-.4 1.1-.2.7.2L9.8 15.4z"/></svg>
+          Написать в Telegram
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p><strong>Стройка под ключ</strong> — дома, бани, гаражи, металлоконструкции</p>
+      <div class="footer-contacts">
+        <a href="tel:+79831964479">+7 983 196-44-79</a>
+        <a href="tel:+79836152641">+7 983 615-26-41</a>
+        <a href="https://wa.me/79831964479" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="https://t.me/+79831964479" target="_blank" rel="noopener">Telegram</a>
+      </div>
+      <p>Работаем по договору · Гарантия до 5 лет · СНиП и ГОСТ</p>
+    </div>
+  </footer>
+
+  <!-- AJAX-отправка формы в Formspree (без перезагрузки страницы) -->
+  <script>
+    const form = document.getElementById('lead-form');
+    const message = document.getElementById('form-message');
+    const submitBtn = document.getElementById('submit-btn');
+
+    form.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      message.textContent = '';
+      message.className = 'form-message';
+
+      // Проверка согласия
+      if (!form.querySelector('input[name="consent"]').checked) {
+        message.textContent = 'Пожалуйста, подтвердите согласие на обработку данных.';
+        message.classList.add('error');
+        return;
+      }
+
+      submitBtn.disabled = true;
+      const originalText = submitBtn.textContent;
+      submitBtn.textContent = 'Отправляем...';
+
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { 'Accept': 'application/json' }
+        });
+
+        if (response.ok) {
+          message.textContent = 'Спасибо! Заявка отправлена. Мы свяжемся с вами в ближайшее время.';
+          message.classList.add('success');
+          form.reset();
+        } else {
+          const data = await response.json().catch(() => ({}));
+          const err = data.errors ? data.errors.map(x => x.message).join(', ') : 'Не удалось отправить заявку.';
+          message.textContent = err + ' Позвоните нам напрямую: +7 983 196-44-79';
+          message.classList.add('error');
+        }
+      } catch (err) {
+        message.textContent = 'Ошибка сети. Позвоните нам: +7 983 196-44-79';
+        message.classList.add('error');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalText;
+      }
+    });
+  </script>
+
+</body>
+</html>
